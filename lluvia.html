@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lluvia de Te Amo</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: black;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    // Ajuste para pantallas con alta densidad (HD/Retina)
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    resizeCanvas();
+
+    const fontSize = 28; // 🔹 Texto más grande = menos borroso
+    const columns = Math.floor(window.innerWidth / fontSize);
+
+    const drops = Array(columns).fill(0);
+
+    const speed = 0.3;
+
+    function draw() {
+      // Fondo más fuerte (menos transparencia = menos rastro borroso)
+      ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#ff4d6d";
+      ctx.font = `bold ${fontSize}px Arial`; // 🔹 Negrita para más nitidez
+      ctx.textBaseline = "top"; // 🔹 Alineación más precisa
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = "TE AMO FER";
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+
+        ctx.fillText(text, x, y);
+
+        if (y > window.innerHeight && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+
+        drops[i] += speed;
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    draw();
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+    });
+  </script>
+</body>
+</html>
